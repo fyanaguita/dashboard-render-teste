@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard no Render</title>
+</head>
+<body>
+    <h1>Dashboard de Vendas</h1>
+    <form action="/dashboard" method="GET">
+        <label for="funil-select">Selecione o Funil:</label>
+        
+        <select name="funil" id="funil-select">
+            <option value="{{ id_consultas }}" {% if funil_atual == id_consultas %}selected{% endif %}>
+                Consultas
+            </option>
+            <option value="{{ id_cirurgias }}" {% if funil_atual == id_cirurgias %}selected{% endif %}>
+                Cirurgias
+            </option>
+        </select>
+        
+        <button type="submit">Atualizar</button>
+    </form>
+    
+    <h2>{{ dados.titulo_funil }}</h2>
+    <ul>
+        <li>Leads: {{ dados.leads }}</li>
+        <li>Conversões: {{ dados.conversoes }}</li>
+        <li>Win Rate: {{ dados.win_rate }}%</li>
+    </ul>
+</body>
+</html>
